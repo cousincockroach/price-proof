@@ -1,0 +1,2 @@
+using Xunit;
+public class Tests{[Theory][InlineData("12.50",true)][InlineData("-1",false)][InlineData("1.234",false)][InlineData("0",true)][InlineData("1000001",false)]public void PriceValidation(string s,bool valid)=>Assert.Equal(valid,Money.Parse(s,out _));[Fact]public void PdfHasHeaderAndDifference(){var pdf=System.Text.Encoding.ASCII.GetString(Report.Create(new PriceCase{Advertised=10,Charged=15}));Assert.StartsWith("%PDF-1.4",pdf);Assert.Contains("Difference: ZAR 5.00",pdf);Assert.Contains("%%EOF",pdf);}}
